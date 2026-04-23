@@ -1,0 +1,1894 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Atomic Gadgets | Premium Tech Store Zimbabwe</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Rajdhani:wght@300;400;500;600;700&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --neon: #00F5FF;
+            --neon2: #7B2FFF;
+            --neon3: #FF2D78;
+            --neon4: #00FF88;
+            --dark: #030810;
+            --dark2: #060F1E;
+            --dark3: #0A1628;
+            --card: #0D1F3C;
+            --border: rgba(0, 245, 255, 0.2);
+            --text: #8BACC8;
+            --white: #E8F4FF;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Rajdhani', sans-serif;
+            background: var(--dark);
+            color: var(--white);
+            overflow-x: hidden;
+        }
+
+        /* SCANLINE OVERLAY */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: repeating-linear-gradient(
+                0deg,
+                transparent,
+                transparent 2px,
+                rgba(0, 245, 255, 0.015) 2px,
+                rgba(0, 245, 255, 0.015) 4px
+            );
+            pointer-events: none;
+            z-index: 9999;
+        }
+
+        /* ===== NAVBAR ===== */
+        .navbar {
+            position: fixed; top: 0; width: 100%;
+            background: rgba(3, 8, 16, 0.92);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--border);
+            z-index: 10000; padding: 0.8rem 0;
+        }
+
+        .nav-content {
+            max-width: 1400px; margin: 0 auto;
+            padding: 0 1.5rem;
+            display: flex; justify-content: space-between; align-items: center;
+        }
+
+        .brand {
+            display: flex; align-items: center; gap: 1rem;
+            text-decoration: none;
+        }
+
+        .brand-icon {
+            width: 48px; height: 48px;
+            background: linear-gradient(135deg, var(--neon), var(--neon2));
+            border-radius: 10px;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 1.4rem; color: var(--dark);
+            box-shadow: 0 0 20px rgba(0, 245, 255, 0.5);
+            position: relative;
+        }
+
+        .brand-icon::after {
+            content: '';
+            position: absolute; inset: -2px;
+            border-radius: 12px;
+            background: linear-gradient(135deg, var(--neon), var(--neon2));
+            z-index: -1;
+            filter: blur(8px);
+            opacity: 0.6;
+        }
+
+        .brand-text h2 {
+            font-family: 'Orbitron', monospace;
+            font-size: 1.3rem; font-weight: 900;
+            color: var(--white);
+            letter-spacing: 2px;
+        }
+
+        .brand-text h2 span { color: var(--neon); }
+
+        .brand-text p {
+            font-size: 0.65rem; color: var(--neon);
+            letter-spacing: 3px; text-transform: uppercase;
+            font-family: 'Space Mono', monospace;
+        }
+
+        .nav-links {
+            display: flex; list-style: none; gap: 2rem; align-items: center;
+        }
+
+        .nav-links a {
+            color: var(--text); text-decoration: none;
+            font-weight: 600; font-size: 0.95rem;
+            letter-spacing: 1px; text-transform: uppercase;
+            transition: all 0.3s; position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute; bottom: -4px; left: 0;
+            width: 0; height: 2px;
+            background: var(--neon);
+            transition: width 0.3s;
+            box-shadow: 0 0 8px var(--neon);
+        }
+
+        .nav-links a:hover { color: var(--neon); }
+        .nav-links a:hover::after { width: 100%; }
+
+        .nav-cta {
+            background: transparent;
+            border: 2px solid var(--neon);
+            color: var(--neon) !important;
+            padding: 0.5rem 1.3rem;
+            border-radius: 6px;
+            font-family: 'Orbitron', monospace !important;
+            font-size: 0.75rem !important;
+            box-shadow: 0 0 15px rgba(0, 245, 255, 0.3);
+            transition: all 0.3s !important;
+        }
+
+        .nav-cta:hover {
+            background: var(--neon) !important;
+            color: var(--dark) !important;
+            box-shadow: 0 0 30px rgba(0, 245, 255, 0.6) !important;
+        }
+
+        .nav-cta::after { display: none !important; }
+
+        .mobile-toggle {
+            display: none; background: none; border: 2px solid var(--border);
+            color: var(--neon); font-size: 1.2rem; cursor: pointer;
+            padding: 0.5rem; border-radius: 6px;
+        }
+
+        .mobile-nav {
+            display: none; position: fixed; top: 70px; left: 0; right: 0;
+            background: rgba(3, 8, 16, 0.98);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--border);
+            padding: 2rem; z-index: 9998;
+        }
+
+        .mobile-nav.active { display: block; }
+        .mobile-nav ul { list-style: none; display: flex; flex-direction: column; gap: 1.5rem; }
+        .mobile-nav a { color: var(--text); text-decoration: none; font-size: 1.1rem; font-weight: 600; letter-spacing: 1px; text-transform: uppercase; display: block; padding: 0.5rem 0; border-bottom: 1px solid var(--border); transition: color 0.3s; }
+        .mobile-nav a:hover { color: var(--neon); }
+        .mobile-nav .nav-cta { border-bottom: none; text-align: center; padding: 0.8rem; border-radius: 6px; }
+
+        /* ===== HERO ===== */
+        .hero {
+            min-height: 100vh;
+            display: flex; align-items: center;
+            background: var(--dark);
+            position: relative; overflow: hidden;
+            padding: 7rem 0 4rem;
+        }
+
+        .hero-grid-bg {
+            position: absolute; inset: 0;
+            background-image:
+                linear-gradient(rgba(0, 245, 255, 0.05) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0, 245, 255, 0.05) 1px, transparent 1px);
+            background-size: 60px 60px;
+            mask-image: radial-gradient(ellipse at center, black 40%, transparent 80%);
+        }
+
+        .hero-glow1 {
+            position: absolute; top: -20%; left: -10%;
+            width: 600px; height: 600px;
+            background: radial-gradient(circle, rgba(123, 47, 255, 0.15), transparent 70%);
+            border-radius: 50%;
+        }
+
+        .hero-glow2 {
+            position: absolute; bottom: -20%; right: -10%;
+            width: 500px; height: 500px;
+            background: radial-gradient(circle, rgba(0, 245, 255, 0.12), transparent 70%);
+            border-radius: 50%;
+        }
+
+        .hero-container {
+            max-width: 1400px; margin: 0 auto; padding: 0 1.5rem;
+            position: relative; z-index: 10;
+            display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center;
+        }
+
+        .hero-badge {
+            display: inline-flex; align-items: center; gap: 0.5rem;
+            background: rgba(0, 245, 255, 0.1);
+            border: 1px solid var(--neon);
+            padding: 0.4rem 1rem; border-radius: 50px;
+            font-family: 'Space Mono', monospace;
+            font-size: 0.7rem; color: var(--neon);
+            letter-spacing: 2px; margin-bottom: 1.5rem;
+            box-shadow: 0 0 20px rgba(0, 245, 255, 0.2);
+        }
+
+        .pulse-dot {
+            width: 8px; height: 8px;
+            background: var(--neon4);
+            border-radius: 50%;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; box-shadow: 0 0 6px var(--neon4); }
+            50% { opacity: 0.4; box-shadow: 0 0 2px var(--neon4); }
+        }
+
+        .hero h1 {
+            font-family: 'Orbitron', monospace;
+            font-size: 3.2rem; font-weight: 900;
+            line-height: 1.1; margin-bottom: 1.5rem;
+            color: var(--white);
+        }
+
+        .hero h1 .line1 { display: block; }
+        .hero h1 .line2 {
+            display: block;
+            background: linear-gradient(90deg, var(--neon), var(--neon2));
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+            background-clip: text;
+            filter: drop-shadow(0 0 20px rgba(0, 245, 255, 0.5));
+        }
+
+        .hero p {
+            font-size: 1.1rem; color: var(--text);
+            line-height: 1.7; margin-bottom: 2.5rem;
+            font-weight: 400;
+        }
+
+        .hero-buttons { display: flex; gap: 1rem; flex-wrap: wrap; }
+
+        .btn-neon {
+            padding: 0.9rem 2rem;
+            background: linear-gradient(135deg, var(--neon), var(--neon2));
+            color: var(--dark); border: none;
+            border-radius: 8px; font-family: 'Orbitron', monospace;
+            font-size: 0.75rem; font-weight: 700;
+            letter-spacing: 1px; cursor: pointer;
+            text-decoration: none; display: inline-flex; align-items: center; gap: 0.6rem;
+            transition: all 0.3s;
+            box-shadow: 0 0 25px rgba(0, 245, 255, 0.4);
+        }
+
+        .btn-neon:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 0 40px rgba(0, 245, 255, 0.6);
+        }
+
+        .btn-outline {
+            padding: 0.9rem 2rem;
+            background: transparent;
+            color: var(--neon); border: 2px solid var(--border);
+            border-radius: 8px; font-family: 'Orbitron', monospace;
+            font-size: 0.75rem; font-weight: 700;
+            letter-spacing: 1px; cursor: pointer;
+            text-decoration: none; display: inline-flex; align-items: center; gap: 0.6rem;
+            transition: all 0.3s;
+        }
+
+        .btn-outline:hover {
+            border-color: var(--neon);
+            background: rgba(0, 245, 255, 0.08);
+            box-shadow: 0 0 20px rgba(0, 245, 255, 0.2);
+        }
+
+        .hero-stats {
+            display: flex; gap: 2.5rem; margin-top: 3rem;
+            padding-top: 2rem;
+            border-top: 1px solid var(--border);
+        }
+
+        .stat h3 {
+            font-family: 'Orbitron', monospace;
+            font-size: 1.8rem; color: var(--neon);
+            filter: drop-shadow(0 0 10px rgba(0, 245, 255, 0.5));
+        }
+
+        .stat p { font-size: 0.8rem; color: var(--text); letter-spacing: 1px; text-transform: uppercase; }
+
+        /* HERO IMAGE SIDE */
+        .hero-visual {
+            position: relative;
+        }
+
+        .hero-device-frame {
+            position: relative; z-index: 2;
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 20px; overflow: hidden;
+            box-shadow: 0 0 60px rgba(0, 245, 255, 0.15), 0 0 0 1px rgba(0, 245, 255, 0.1);
+        }
+
+        .hero-device-frame img {
+            width: 100%; height: 340px;
+            object-fit: cover; display: block;
+            filter: brightness(0.9) saturate(1.2);
+        }
+
+        .hero-device-overlay {
+            position: absolute; bottom: 0; left: 0; right: 0;
+            background: linear-gradient(transparent, rgba(3, 8, 16, 0.9));
+            padding: 2rem;
+        }
+
+        .featured-tag {
+            display: inline-block;
+            background: rgba(0, 255, 136, 0.2);
+            border: 1px solid var(--neon4);
+            color: var(--neon4); padding: 0.3rem 0.8rem;
+            border-radius: 4px; font-family: 'Space Mono', monospace;
+            font-size: 0.65rem; margin-bottom: 0.5rem;
+        }
+
+        .featured-name {
+            font-family: 'Orbitron', monospace;
+            font-size: 1rem; color: var(--white);
+        }
+
+        .featured-price {
+            color: var(--neon);
+            font-family: 'Orbitron', monospace;
+            font-size: 1.3rem; font-weight: 700;
+        }
+
+        .floating-cards {
+            position: absolute; right: -30px; top: 30px;
+            display: flex; flex-direction: column; gap: 1rem;
+            z-index: 3;
+        }
+
+        .float-card {
+            background: rgba(6, 15, 30, 0.95);
+            border: 1px solid var(--border);
+            border-radius: 10px; padding: 0.8rem 1rem;
+            backdrop-filter: blur(10px);
+            white-space: nowrap;
+        }
+
+        .float-card-label { font-size: 0.65rem; color: var(--text); letter-spacing: 1px; text-transform: uppercase; }
+        .float-card-value { font-family: 'Orbitron', monospace; font-size: 0.85rem; color: var(--neon4); }
+
+        /* ===== SECTION COMMONS ===== */
+        .section-wrap { padding: 5rem 1.5rem; }
+
+        .section-header { text-align: center; margin-bottom: 3.5rem; }
+
+        .section-eyebrow {
+            font-family: 'Space Mono', monospace;
+            font-size: 0.7rem; color: var(--neon);
+            letter-spacing: 4px; text-transform: uppercase;
+            margin-bottom: 0.8rem; display: block;
+        }
+
+        .section-title {
+            font-family: 'Orbitron', monospace;
+            font-size: 2.2rem; font-weight: 900;
+            color: var(--white); line-height: 1.2; margin-bottom: 1rem;
+        }
+
+        .section-title span {
+            background: linear-gradient(90deg, var(--neon), var(--neon2));
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .section-desc { font-size: 1rem; color: var(--text); max-width: 600px; margin: 0 auto; line-height: 1.7; }
+
+        /* ===== SERVICES ===== */
+        .services { background: var(--dark2); }
+
+        .services-grid {
+            max-width: 1400px; margin: 0 auto;
+            display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.5rem;
+        }
+
+        .service-card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 16px; padding: 2rem 1.5rem;
+            text-align: center; transition: all 0.4s;
+            position: relative; overflow: hidden;
+        }
+
+        .service-card::before {
+            content: '';
+            position: absolute; top: 0; left: 0; right: 0;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--neon), transparent);
+            transform: scaleX(0); transition: transform 0.4s;
+        }
+
+        .service-card:hover { transform: translateY(-8px); border-color: rgba(0, 245, 255, 0.4); }
+        .service-card:hover::before { transform: scaleX(1); }
+
+        .service-icon {
+            width: 65px; height: 65px; margin: 0 auto 1.2rem;
+            background: rgba(0, 245, 255, 0.1);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 1.8rem; color: var(--neon);
+            transition: all 0.4s;
+        }
+
+        .service-card:hover .service-icon {
+            background: rgba(0, 245, 255, 0.2);
+            box-shadow: 0 0 25px rgba(0, 245, 255, 0.3);
+        }
+
+        .service-card h3 {
+            font-family: 'Orbitron', monospace;
+            font-size: 0.9rem; font-weight: 700;
+            color: var(--white); margin-bottom: 0.7rem;
+            letter-spacing: 1px;
+        }
+
+        .service-card p { font-size: 0.9rem; color: var(--text); line-height: 1.6; }
+
+        /* ===== PRODUCTS ===== */
+        .products { background: var(--dark); }
+
+        .products-container { max-width: 1400px; margin: 0 auto; }
+
+        .filter-tabs {
+            display: flex; gap: 1rem; justify-content: center;
+            margin-bottom: 2.5rem; flex-wrap: wrap;
+        }
+
+        .filter-tab {
+            padding: 0.5rem 1.5rem;
+            background: transparent;
+            border: 1px solid var(--border);
+            color: var(--text); cursor: pointer;
+            border-radius: 50px; font-family: 'Rajdhani', sans-serif;
+            font-size: 0.9rem; font-weight: 600;
+            letter-spacing: 1px; transition: all 0.3s;
+        }
+
+        .filter-tab:hover, .filter-tab.active {
+            border-color: var(--neon);
+            color: var(--neon);
+            background: rgba(0, 245, 255, 0.08);
+            box-shadow: 0 0 15px rgba(0, 245, 255, 0.2);
+        }
+
+        .products-grid {
+            display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem;
+        }
+
+        .product-card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 16px; overflow: hidden;
+            transition: all 0.4s; cursor: pointer;
+            position: relative;
+        }
+
+        .product-card:hover {
+            transform: translateY(-10px);
+            border-color: rgba(0, 245, 255, 0.5);
+            box-shadow: 0 20px 60px rgba(0, 245, 255, 0.15);
+        }
+
+        .product-img {
+            position: relative; height: 200px; overflow: hidden;
+            background: linear-gradient(135deg, var(--dark3), var(--dark2));
+        }
+
+        .product-img img {
+            width: 100%; height: 100%; object-fit: cover;
+            transition: transform 0.5s; filter: brightness(0.9);
+        }
+
+        .product-card:hover .product-img img { transform: scale(1.05); }
+
+        .product-badge {
+            position: absolute; top: 12px; left: 12px;
+            background: rgba(123, 47, 255, 0.9);
+            border: 1px solid var(--neon2);
+            color: white; padding: 0.25rem 0.7rem;
+            border-radius: 4px; font-size: 0.65rem;
+            font-family: 'Space Mono', monospace;
+            letter-spacing: 1px; text-transform: uppercase;
+        }
+
+        .product-badge.new { background: rgba(0, 255, 136, 0.9); border-color: var(--neon4); color: var(--dark); }
+        .product-badge.hot { background: rgba(255, 45, 120, 0.9); border-color: var(--neon3); }
+
+        .product-actions {
+            position: absolute; bottom: 12px; right: 12px;
+            display: flex; gap: 0.5rem; opacity: 0;
+            transition: all 0.3s; transform: translateY(10px);
+        }
+
+        .product-card:hover .product-actions { opacity: 1; transform: translateY(0); }
+
+        .action-btn {
+            width: 36px; height: 36px;
+            background: rgba(0, 245, 255, 0.9);
+            border: none; border-radius: 8px;
+            color: var(--dark); cursor: pointer;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 0.85rem; transition: all 0.2s;
+        }
+
+        .action-btn:hover { transform: scale(1.1); }
+
+        .product-info { padding: 1.3rem; }
+
+        .product-category {
+            font-size: 0.7rem; color: var(--neon);
+            font-family: 'Space Mono', monospace;
+            letter-spacing: 2px; text-transform: uppercase;
+            margin-bottom: 0.4rem;
+        }
+
+        .product-name {
+            font-family: 'Orbitron', monospace;
+            font-size: 0.9rem; font-weight: 700;
+            color: var(--white); margin-bottom: 0.4rem;
+            line-height: 1.3;
+        }
+
+        .product-specs {
+            font-size: 0.8rem; color: var(--text);
+            line-height: 1.5; margin-bottom: 1rem;
+        }
+
+        .product-footer {
+            display: flex; justify-content: space-between; align-items: center;
+            padding-top: 1rem;
+            border-top: 1px solid var(--border);
+        }
+
+        .product-price {
+            font-family: 'Orbitron', monospace;
+            font-size: 1.2rem; color: var(--neon);
+            filter: drop-shadow(0 0 8px rgba(0, 245, 255, 0.4));
+        }
+
+        .product-price span { font-size: 0.75rem; color: var(--text); font-family: 'Rajdhani', sans-serif; }
+
+        .product-buy {
+            background: transparent;
+            border: 1px solid var(--neon);
+            color: var(--neon); padding: 0.4rem 1rem;
+            border-radius: 6px; font-size: 0.75rem;
+            font-family: 'Orbitron', monospace;
+            cursor: pointer; transition: all 0.3s;
+            text-decoration: none;
+        }
+
+        .product-buy:hover {
+            background: var(--neon); color: var(--dark);
+            box-shadow: 0 0 15px rgba(0, 245, 255, 0.4);
+        }
+
+        /* ===== FEATURED DEAL ===== */
+        .deal { background: var(--dark2); }
+
+        .deal-container {
+            max-width: 1400px; margin: 0 auto;
+            display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center;
+        }
+
+        .deal-img {
+            position: relative; border-radius: 20px; overflow: hidden;
+            border: 1px solid var(--border);
+        }
+
+        .deal-img img {
+            width: 100%; height: 450px; object-fit: cover;
+            filter: brightness(0.85) saturate(1.3);
+        }
+
+        .deal-img-overlay {
+            position: absolute; inset: 0;
+            background: linear-gradient(135deg, rgba(123, 47, 255, 0.3), transparent 60%);
+        }
+
+        .deal-badge-img {
+            position: absolute; top: 20px; left: 20px;
+            background: var(--neon3);
+            color: white; padding: 0.5rem 1.2rem;
+            border-radius: 8px; font-family: 'Orbitron', monospace;
+            font-size: 0.75rem; font-weight: 700;
+            box-shadow: 0 0 20px rgba(255, 45, 120, 0.5);
+        }
+
+        .deal-content h3 {
+            font-family: 'Space Mono', monospace;
+            font-size: 0.75rem; color: var(--neon3);
+            letter-spacing: 3px; text-transform: uppercase;
+            margin-bottom: 1rem;
+        }
+
+        .deal-content h2 {
+            font-family: 'Orbitron', monospace;
+            font-size: 2rem; font-weight: 900;
+            color: var(--white); margin-bottom: 1.5rem;
+            line-height: 1.2;
+        }
+
+        .deal-specs {
+            display: grid; grid-template-columns: 1fr 1fr;
+            gap: 1rem; margin-bottom: 2rem;
+        }
+
+        .spec-item {
+            background: var(--card); border: 1px solid var(--border);
+            border-radius: 10px; padding: 1rem;
+        }
+
+        .spec-label {
+            font-size: 0.65rem; color: var(--text);
+            text-transform: uppercase; letter-spacing: 2px;
+            font-family: 'Space Mono', monospace; margin-bottom: 0.3rem;
+        }
+
+        .spec-value {
+            font-family: 'Orbitron', monospace;
+            font-size: 0.9rem; color: var(--neon);
+        }
+
+        .deal-price-row {
+            display: flex; align-items: center; gap: 1.5rem; margin-bottom: 1.5rem;
+        }
+
+        .deal-price {
+            font-family: 'Orbitron', monospace;
+            font-size: 2.5rem; color: var(--neon);
+            filter: drop-shadow(0 0 15px rgba(0, 245, 255, 0.5));
+        }
+
+        /* ===== ABOUT ===== */
+        .about { background: var(--dark); }
+
+        .about-container {
+            max-width: 1400px; margin: 0 auto;
+            display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: center;
+        }
+
+        .about-img {
+            position: relative;
+        }
+
+        .about-img-main {
+            width: 100%; height: 450px;
+            object-fit: cover; border-radius: 16px;
+            border: 1px solid var(--border);
+            filter: brightness(0.8) saturate(1.2);
+        }
+
+        .about-corner {
+            position: absolute; bottom: -20px; right: -20px;
+            background: var(--card); border: 1px solid var(--neon);
+            border-radius: 12px; padding: 1.5rem;
+            text-align: center;
+            box-shadow: 0 0 30px rgba(0, 245, 255, 0.2);
+        }
+
+        .about-corner h3 {
+            font-family: 'Orbitron', monospace;
+            font-size: 2rem; color: var(--neon);
+        }
+
+        .about-corner p { font-size: 0.75rem; color: var(--text); letter-spacing: 1px; }
+
+        .about-content h2 {
+            font-family: 'Orbitron', monospace;
+            font-size: 1.8rem; font-weight: 900;
+            color: var(--white); margin-bottom: 1rem; line-height: 1.3;
+        }
+
+        .about-content p { font-size: 1rem; color: var(--text); line-height: 1.8; margin-bottom: 1.5rem; }
+
+        .about-features { display: flex; flex-direction: column; gap: 1rem; }
+
+        .about-feat {
+            display: flex; gap: 1rem; align-items: flex-start;
+            padding: 1rem; background: var(--card);
+            border: 1px solid var(--border); border-radius: 10px;
+            transition: all 0.3s;
+        }
+
+        .about-feat:hover { border-color: rgba(0, 245, 255, 0.4); }
+
+        .feat-icon {
+            width: 44px; height: 44px; flex-shrink: 0;
+            background: rgba(0, 245, 255, 0.1);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 1.1rem; color: var(--neon);
+        }
+
+        .feat-text h4 {
+            font-family: 'Orbitron', monospace;
+            font-size: 0.8rem; color: var(--white); margin-bottom: 0.3rem;
+        }
+
+        .feat-text p { font-size: 0.85rem; color: var(--text); }
+
+        /* ===== FAQ ===== */
+        .faq { background: var(--dark2); }
+
+        .faq-container { max-width: 900px; margin: 0 auto; }
+
+        .faq-item {
+            background: var(--card); border: 1px solid var(--border);
+            border-radius: 12px; margin-bottom: 1rem; overflow: hidden;
+            transition: border-color 0.3s;
+        }
+
+        .faq-item:hover { border-color: rgba(0, 245, 255, 0.3); }
+
+        .faq-btn {
+            width: 100%; padding: 1.2rem 1.5rem;
+            background: none; border: none; cursor: pointer;
+            display: flex; justify-content: space-between; align-items: center;
+            text-align: left; color: var(--white);
+            font-family: 'Rajdhani', sans-serif;
+            font-size: 1rem; font-weight: 700; letter-spacing: 0.5px;
+        }
+
+        .faq-btn i { color: var(--neon); transition: transform 0.3s; }
+        .faq-answer { max-height: 0; overflow: hidden; transition: all 0.4s; padding: 0 1.5rem; }
+        .faq-answer.active { max-height: 300px; padding: 0 1.5rem 1.2rem; }
+        .faq-answer p { font-size: 0.9rem; color: var(--text); line-height: 1.7; }
+
+        /* ===== CONTACT ===== */
+        .contact { background: var(--dark); }
+
+        .contact-container { max-width: 1200px; margin: 0 auto; }
+
+        .contact-grid {
+            display: grid; grid-template-columns: 1fr 1.3fr; gap: 3rem; margin-top: 3rem;
+        }
+
+        .contact-cards { display: flex; flex-direction: column; gap: 1.2rem; }
+
+        .contact-card {
+            background: var(--card); border: 1px solid var(--border);
+            border-radius: 14px; padding: 1.5rem;
+            display: flex; gap: 1rem; align-items: flex-start;
+            transition: all 0.3s;
+        }
+
+        .contact-card:hover {
+            border-color: rgba(0, 245, 255, 0.4);
+            box-shadow: 0 0 20px rgba(0, 245, 255, 0.1);
+        }
+
+        .cc-icon {
+            width: 48px; height: 48px; flex-shrink: 0;
+            background: rgba(0, 245, 255, 0.1);
+            border: 1px solid var(--border);
+            border-radius: 10px; display: flex; align-items: center; justify-content: center;
+            font-size: 1.2rem; color: var(--neon);
+        }
+
+        .cc-text h4 {
+            font-family: 'Orbitron', monospace;
+            font-size: 0.75rem; color: var(--white); margin-bottom: 0.3rem;
+        }
+
+        .cc-text p, .cc-text a {
+            font-size: 0.9rem; color: var(--text);
+            text-decoration: none; transition: color 0.3s;
+        }
+
+        .cc-text a:hover { color: var(--neon); }
+
+        /* FORM */
+        .form-card {
+            background: var(--card); border: 1px solid var(--border);
+            border-radius: 20px; padding: 2.5rem;
+            position: relative; overflow: hidden;
+        }
+
+        .form-card::before {
+            content: '';
+            position: absolute; top: 0; left: 0; right: 0; height: 2px;
+            background: linear-gradient(90deg, var(--neon), var(--neon2), var(--neon3));
+        }
+
+        .form-title {
+            font-family: 'Orbitron', monospace;
+            font-size: 1.1rem; color: var(--white);
+            margin-bottom: 0.5rem;
+        }
+
+        .form-sub { font-size: 0.9rem; color: var(--text); margin-bottom: 2rem; }
+
+        .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+
+        .form-group { display: flex; flex-direction: column; margin-bottom: 1.2rem; }
+        .form-group.full { grid-column: 1/-1; }
+
+        .form-group label {
+            font-size: 0.75rem; color: var(--neon);
+            font-family: 'Space Mono', monospace;
+            letter-spacing: 2px; text-transform: uppercase;
+            margin-bottom: 0.5rem;
+        }
+
+        .form-group input, .form-group select, .form-group textarea {
+            background: var(--dark3); border: 1px solid var(--border);
+            border-radius: 8px; padding: 0.8rem 1rem;
+            color: var(--white); font-family: 'Rajdhani', sans-serif;
+            font-size: 0.95rem; transition: all 0.3s;
+        }
+
+        .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+            outline: none; border-color: var(--neon);
+            box-shadow: 0 0 15px rgba(0, 245, 255, 0.2);
+        }
+
+        .form-group textarea { resize: vertical; min-height: 100px; }
+
+        .form-group select { cursor: pointer; }
+        .form-group select option { background: var(--dark3); }
+
+        .submit-btn {
+            width: 100%; padding: 1rem;
+            background: linear-gradient(135deg, var(--neon), var(--neon2));
+            border: none; border-radius: 10px;
+            color: var(--dark); font-family: 'Orbitron', monospace;
+            font-size: 0.85rem; font-weight: 700; letter-spacing: 2px;
+            cursor: pointer; transition: all 0.3s;
+            display: flex; align-items: center; justify-content: center; gap: 0.7rem;
+            box-shadow: 0 0 25px rgba(0, 245, 255, 0.3);
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 0 40px rgba(0, 245, 255, 0.5);
+        }
+
+        /* ===== FOOTER ===== */
+        footer {
+            background: var(--dark2);
+            border-top: 1px solid var(--border);
+            padding: 3rem 1.5rem 1.5rem;
+        }
+
+        .footer-inner {
+            max-width: 1400px; margin: 0 auto;
+            display: grid; grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 3rem; margin-bottom: 2rem;
+        }
+
+        .footer-brand h3 {
+            font-family: 'Orbitron', monospace;
+            font-size: 1.1rem; color: var(--white);
+            margin-bottom: 0.8rem;
+        }
+
+        .footer-brand h3 span { color: var(--neon); }
+
+        .footer-brand p { font-size: 0.9rem; color: var(--text); line-height: 1.7; margin-bottom: 1.2rem; }
+
+        .social-links { display: flex; gap: 0.7rem; }
+
+        .social-links a {
+            width: 38px; height: 38px;
+            background: var(--card); border: 1px solid var(--border);
+            border-radius: 8px; display: flex; align-items: center; justify-content: center;
+            color: var(--text); text-decoration: none; transition: all 0.3s;
+        }
+
+        .social-links a:hover {
+            border-color: var(--neon); color: var(--neon);
+            box-shadow: 0 0 15px rgba(0, 245, 255, 0.3);
+        }
+
+        .footer-col h4 {
+            font-family: 'Orbitron', monospace;
+            font-size: 0.75rem; color: var(--white);
+            letter-spacing: 2px; text-transform: uppercase; margin-bottom: 1rem;
+        }
+
+        .footer-col ul { list-style: none; }
+        .footer-col li { margin-bottom: 0.6rem; }
+
+        .footer-col a {
+            color: var(--text); text-decoration: none;
+            font-size: 0.9rem; transition: color 0.3s;
+        }
+
+        .footer-col a:hover { color: var(--neon); }
+
+        .footer-bottom {
+            border-top: 1px solid var(--border);
+            padding-top: 1.5rem;
+            display: flex; justify-content: space-between; align-items: center;
+            font-size: 0.8rem; color: var(--text);
+            font-family: 'Space Mono', monospace;
+        }
+
+        .footer-bottom span { color: var(--neon); }
+
+        /* ===== MODALS ===== */
+        .modal-overlay {
+            display: none; position: fixed; inset: 0;
+            background: rgba(3, 8, 16, 0.95);
+            backdrop-filter: blur(10px); z-index: 20000;
+            padding: 1.5rem; overflow-y: auto;
+        }
+
+        .modal-overlay.active { display: flex; align-items: center; justify-content: center; }
+
+        .modal-box {
+            background: var(--dark3); border: 1px solid var(--border);
+            border-radius: 20px; max-width: 700px; width: 100%;
+            position: relative; max-height: 90vh; overflow-y: auto;
+            box-shadow: 0 0 80px rgba(0, 245, 255, 0.15);
+        }
+
+        .modal-box::before {
+            content: '';
+            position: absolute; top: 0; left: 0; right: 0; height: 2px;
+            background: linear-gradient(90deg, var(--neon), var(--neon2), var(--neon3));
+            border-radius: 20px 20px 0 0;
+        }
+
+        .modal-head {
+            padding: 2rem 2rem 1.5rem;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .modal-close-btn {
+            position: absolute; top: 1rem; right: 1rem;
+            width: 36px; height: 36px;
+            background: var(--card); border: 1px solid var(--border);
+            border-radius: 8px; color: var(--text);
+            cursor: pointer; display: flex; align-items: center; justify-content: center;
+            font-size: 1rem; transition: all 0.3s;
+        }
+
+        .modal-close-btn:hover { border-color: var(--neon); color: var(--neon); }
+
+        .modal-badge-tag {
+            display: inline-block;
+            background: rgba(0, 245, 255, 0.1);
+            border: 1px solid var(--neon);
+            color: var(--neon); padding: 0.2rem 0.7rem;
+            border-radius: 4px; font-family: 'Space Mono', monospace;
+            font-size: 0.6rem; margin-bottom: 0.7rem;
+        }
+
+        .modal-title {
+            font-family: 'Orbitron', monospace;
+            font-size: 1.5rem; color: var(--white); margin-bottom: 0.5rem;
+        }
+
+        .modal-price-big {
+            font-family: 'Orbitron', monospace;
+            font-size: 2rem; color: var(--neon);
+            filter: drop-shadow(0 0 10px rgba(0, 245, 255, 0.5));
+        }
+
+        .modal-body { padding: 2rem; }
+
+        .modal-img {
+            width: 100%; height: 220px; object-fit: cover;
+            border-radius: 12px; border: 1px solid var(--border);
+            margin-bottom: 1.5rem;
+        }
+
+        .modal-specs-grid {
+            display: grid; grid-template-columns: 1fr 1fr; gap: 0.8rem; margin-bottom: 1.5rem;
+        }
+
+        .modal-spec {
+            background: var(--card); border: 1px solid var(--border);
+            border-radius: 8px; padding: 0.8rem;
+        }
+
+        .modal-spec-label { font-size: 0.65rem; color: var(--text); letter-spacing: 2px; text-transform: uppercase; font-family: 'Space Mono', monospace; }
+        .modal-spec-val { font-family: 'Orbitron', monospace; font-size: 0.85rem; color: var(--neon); }
+
+        .modal-actions { display: flex; gap: 1rem; }
+        .modal-actions a { flex: 1; text-align: center; }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 1024px) {
+            .hero-container { grid-template-columns: 1fr; }
+            .hero-visual { display: none; }
+            .hero h1 { font-size: 2.5rem; }
+            .services-grid { grid-template-columns: repeat(2, 1fr); }
+            .products-grid { grid-template-columns: repeat(2, 1fr); }
+            .deal-container { grid-template-columns: 1fr; }
+            .about-container { grid-template-columns: 1fr; }
+            .footer-inner { grid-template-columns: 1fr 1fr; }
+            .contact-grid { grid-template-columns: 1fr; }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links { display: none; }
+            .mobile-toggle { display: block; }
+            .hero h1 { font-size: 2rem; }
+            .section-title { font-size: 1.6rem; }
+            .services-grid { grid-template-columns: 1fr; }
+            .products-grid { grid-template-columns: 1fr; }
+            .deal-specs { grid-template-columns: 1fr 1fr; }
+            .about-corner { display: none; }
+            .form-row { grid-template-columns: 1fr; }
+            .footer-inner { grid-template-columns: 1fr; }
+            .footer-bottom { flex-direction: column; gap: 0.5rem; text-align: center; }
+            .hero-stats { flex-direction: column; gap: 1rem; }
+            .modal-specs-grid { grid-template-columns: 1fr; }
+            .modal-actions { flex-direction: column; }
+        }
+
+        /* ===== CTA STRIP ===== */
+        .cta-strip {
+            background: linear-gradient(135deg, var(--dark2), var(--dark3));
+            border-top: 1px solid var(--border);
+            border-bottom: 1px solid var(--border);
+            padding: 4rem 1.5rem;
+            text-align: center;
+            position: relative; overflow: hidden;
+        }
+
+        .cta-strip::before {
+            content: '';
+            position: absolute; inset: 0;
+            background: radial-gradient(ellipse at center, rgba(123, 47, 255, 0.15), transparent 60%);
+        }
+
+        .cta-inner { max-width: 700px; margin: 0 auto; position: relative; z-index: 1; }
+
+        .cta-strip h2 {
+            font-family: 'Orbitron', monospace;
+            font-size: 2rem; color: var(--white);
+            margin-bottom: 1rem; line-height: 1.3;
+        }
+
+        .cta-strip p { font-size: 1rem; color: var(--text); margin-bottom: 2rem; }
+
+        .cta-btns { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+
+        /* WHATSAPP FLOAT */
+        .wa-float {
+            position: fixed; bottom: 2rem; right: 2rem;
+            width: 56px; height: 56px;
+            background: #25D366; border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            color: white; font-size: 1.5rem;
+            text-decoration: none; z-index: 9000;
+            box-shadow: 0 4px 20px rgba(37, 211, 102, 0.5);
+            transition: all 0.3s; animation: float-bounce 3s ease-in-out infinite;
+        }
+
+        .wa-float:hover { transform: scale(1.1); box-shadow: 0 6px 30px rgba(37, 211, 102, 0.7); }
+
+        @keyframes float-bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-8px); }
+        }
+    </style>
+</head>
+<body>
+
+<!-- WhatsApp Float -->
+<a href="https://wa.me/263771380481" class="wa-float" target="_blank">
+    <i class="fab fa-whatsapp"></i>
+</a>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+    <div class="nav-content">
+        <a href="#" class="brand">
+            <div class="brand-icon"><i class="fas fa-atom"></i></div>
+            <div class="brand-text">
+                <h2><span>ATOMIC</span> GADGETS</h2>
+                <p>Electronics · Zimbabwe</p>
+            </div>
+        </a>
+        <ul class="nav-links">
+            <li><a href="#products">Products</a></li>
+            <li><a href="#services">Services</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#faq">FAQ</a></li>
+            <li><a href="#contact" class="nav-cta">Contact Us</a></li>
+        </ul>
+        <button class="mobile-toggle" id="mobileToggle"><i class="fas fa-bars"></i></button>
+    </div>
+</nav>
+
+<div class="mobile-nav" id="mobileNav">
+    <ul>
+        <li><a href="#products">Products</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#faq">FAQ</a></li>
+        <li><a href="#contact" class="nav-cta">Contact Us</a></li>
+        <li><a href="https://wa.me/263771380481"><i class="fab fa-whatsapp"></i> WhatsApp Us</a></li>
+    </ul>
+</div>
+
+<!-- HERO -->
+<section class="hero">
+    <div class="hero-grid-bg"></div>
+    <div class="hero-glow1"></div>
+    <div class="hero-glow2"></div>
+
+    <div class="hero-container">
+        <div class="hero-main">
+            <div class="hero-badge">
+                <div class="pulse-dot"></div>
+                Zimbabwe's Premium Tech Store
+            </div>
+            <h1>
+                <span class="line1">UPGRADE YOUR</span>
+                <span class="line2">TECH GAME</span>
+            </h1>
+            <p>Quality ex-UK laptops, computers & electronics at unbeatable prices. Certified, tested, and ready to power your world — delivered across Zimbabwe.</p>
+            <div class="hero-buttons">
+                <a href="#products" class="btn-neon">
+                    <i class="fas fa-microchip"></i> Shop Now
+                </a>
+                <a href="https://wa.me/263771380481" class="btn-outline" target="_blank">
+                    <i class="fab fa-whatsapp"></i> WhatsApp Us
+                </a>
+            </div>
+            <div class="hero-stats">
+                <div class="stat">
+                    <h3>500+</h3>
+                    <p>Units Sold</p>
+                </div>
+                <div class="stat">
+                    <h3>100%</h3>
+                    <p>Tested Devices</p>
+                </div>
+                <div class="stat">
+                    <h3>ZW</h3>
+                    <p>Nationwide</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="hero-visual">
+            <div class="hero-device-frame">
+                <img src="https://images.unsplash.com/photo-1496181133206-80ce9b88a853?w=600&q=80" alt="Laptops collection">
+                <div class="hero-device-overlay">
+                    <div class="featured-tag">✦ Featured Today</div>
+                    <div class="featured-name">Dell Latitude e7440 · Core i5</div>
+                    <div class="featured-price">US$150</div>
+                </div>
+            </div>
+            <div class="floating-cards">
+                <div class="float-card">
+                    <div class="float-card-label">Available Now</div>
+                    <div class="float-card-value">15+ Models</div>
+                </div>
+                <div class="float-card">
+                    <div class="float-card-label">Starting From</div>
+                    <div class="float-card-value">US$120</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- SERVICES -->
+<section class="services section-wrap" id="services">
+    <div class="section-header">
+        <span class="section-eyebrow">// What We Do</span>
+        <h2 class="section-title">Our <span>Services</span></h2>
+        <p class="section-desc">Everything you need for premium tech, all in one place.</p>
+    </div>
+    <div class="services-grid">
+        <div class="service-card">
+            <div class="service-icon"><i class="fas fa-laptop"></i></div>
+            <h3>Laptop Sales</h3>
+            <p>Premium ex-UK laptops, tested and certified. Dell, Lenovo, HP and more at affordable prices.</p>
+        </div>
+        <div class="service-card">
+            <div class="service-icon"><i class="fas fa-tools"></i></div>
+            <h3>Tech Repairs</h3>
+            <p>Screen replacements, keyboard fixes, battery swaps, and full hardware diagnostics.</p>
+        </div>
+        <div class="service-card">
+            <div class="service-icon"><i class="fas fa-shield-alt"></i></div>
+            <h3>Quality Guarantee</h3>
+            <p>Every device is tested before sale. No surprises — just reliable, working tech.</p>
+        </div>
+        <div class="service-card">
+            <div class="service-icon"><i class="fas fa-truck"></i></div>
+            <h3>Fast Delivery</h3>
+            <p>Same-day delivery in Harare. Nationwide shipping available. Track your order in real-time.</p>
+        </div>
+    </div>
+</section>
+
+<!-- PRODUCTS -->
+<section class="products section-wrap" id="products">
+    <div class="section-header">
+        <span class="section-eyebrow">// Product Catalogue</span>
+        <h2 class="section-title">Premium <span>Laptops</span></h2>
+        <p class="section-desc">Curated ex-UK devices — all tested, cleaned, and ready to use.</p>
+    </div>
+
+    <div class="products-container">
+        <div class="filter-tabs">
+            <button class="filter-tab active">All</button>
+            <button class="filter-tab">Dell</button>
+            <button class="filter-tab">Lenovo</button>
+            <button class="filter-tab">HP</button>
+            <button class="filter-tab">Under $150</button>
+        </div>
+
+        <div class="products-grid">
+
+            <!-- Product 1 -->
+            <div class="product-card" onclick="openModal('dell-e7440')">
+                <div class="product-img">
+                    <img src="https://images.unsplash.com/photo-1541807084-5c52b6b3adef?w=500&q=80" alt="Dell Latitude e7440">
+                    <div class="product-badge">Popular</div>
+                    <div class="product-actions">
+                        <button class="action-btn" onclick="event.stopPropagation(); window.open('https://wa.me/263771380481?text=I am interested in Dell Latitude e7440 Core i5', '_blank')"><i class="fab fa-whatsapp"></i></button>
+                    </div>
+                </div>
+                <div class="product-info">
+                    <div class="product-category">Dell · Business</div>
+                    <div class="product-name">Dell Latitude e7440</div>
+                    <div class="product-specs">Core i5 5th Gen · 8GB RAM · 500GB HDD · Win 10</div>
+                    <div class="product-footer">
+                        <div class="product-price">US$150 <span>USD</span></div>
+                        <a href="#" class="product-buy" onclick="event.stopPropagation(); openModal('dell-e7440')">View</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Product 2 -->
+            <div class="product-card" onclick="openModal('lenovo-t450')">
+                <div class="product-img">
+                    <img src="https://images.unsplash.com/photo-1588872657578-7efd1f1555ed?w=500&q=80" alt="Lenovo ThinkPad T450s">
+                    <div class="product-badge new">New In</div>
+                    <div class="product-actions">
+                        <button class="action-btn" onclick="event.stopPropagation(); window.open('https://wa.me/263771380481?text=I am interested in Lenovo ThinkPad T450s', '_blank')"><i class="fab fa-whatsapp"></i></button>
+                    </div>
+                </div>
+                <div class="product-info">
+                    <div class="product-category">Lenovo · ThinkPad</div>
+                    <div class="product-name">ThinkPad T450s</div>
+                    <div class="product-specs">Core i5 5th Gen · 4GB RAM · 500GB HDD · Win 10</div>
+                    <div class="product-footer">
+                        <div class="product-price">US$150 <span>USD</span></div>
+                        <a href="#" class="product-buy" onclick="event.stopPropagation(); openModal('lenovo-t450')">View</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Product 3 -->
+            <div class="product-card" onclick="openModal('dell-e7450')">
+                <div class="product-img">
+                    <img src="https://images.unsplash.com/photo-1593642632559-0c6d3fc62b89?w=500&q=80" alt="Dell Latitude e7450">
+                    <div class="product-badge hot">Hot Deal</div>
+                    <div class="product-actions">
+                        <button class="action-btn" onclick="event.stopPropagation(); window.open('https://wa.me/263771380481?text=I am interested in Dell Latitude e7450 Core i7', '_blank')"><i class="fab fa-whatsapp"></i></button>
+                    </div>
+                </div>
+                <div class="product-info">
+                    <div class="product-category">Dell · Ultra Slim</div>
+                    <div class="product-name">Dell Latitude e7450</div>
+                    <div class="product-specs">Core i7 Ultra Slim · 8GB RAM · 256GB SSD · Win 10</div>
+                    <div class="product-footer">
+                        <div class="product-price">US$180 <span>USD</span></div>
+                        <a href="#" class="product-buy" onclick="event.stopPropagation(); openModal('dell-e7450')">View</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Product 4 -->
+            <div class="product-card" onclick="openModal('dell-e5450')">
+                <div class="product-img">
+                    <img src="https://images.unsplash.com/photo-1527864550417-7fd91fc51a46?w=500&q=80" alt="Dell Latitude e5450">
+                    <div class="product-badge">Available</div>
+                    <div class="product-actions">
+                        <button class="action-btn" onclick="event.stopPropagation(); window.open('https://wa.me/263771380481?text=I am interested in Dell Latitude e5450', '_blank')"><i class="fab fa-whatsapp"></i></button>
+                    </div>
+                </div>
+                <div class="product-info">
+                    <div class="product-category">Dell · Business</div>
+                    <div class="product-name">Dell Latitude e5450</div>
+                    <div class="product-specs">Core i5 5th Gen · 8GB RAM · 500GB · Win 10</div>
+                    <div class="product-footer">
+                        <div class="product-price">US$150 <span>USD</span></div>
+                        <a href="#" class="product-buy" onclick="event.stopPropagation(); openModal('dell-e5450')">View</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Product 5 -->
+            <div class="product-card" onclick="openModal('hp-elitebook')">
+                <div class="product-img">
+                    <img src="https://images.unsplash.com/photo-1603302576837-37561b2e2302?w=500&q=80" alt="HP EliteBook">
+                    <div class="product-badge new">New In</div>
+                    <div class="product-actions">
+                        <button class="action-btn" onclick="event.stopPropagation(); window.open('https://wa.me/263771380481?text=I am interested in HP EliteBook', '_blank')"><i class="fab fa-whatsapp"></i></button>
+                    </div>
+                </div>
+                <div class="product-info">
+                    <div class="product-category">HP · EliteBook</div>
+                    <div class="product-name">HP EliteBook 840</div>
+                    <div class="product-specs">Core i5 · 8GB RAM · 256GB SSD · Full HD</div>
+                    <div class="product-footer">
+                        <div class="product-price">US$160 <span>USD</span></div>
+                        <a href="#" class="product-buy" onclick="event.stopPropagation(); openModal('hp-elitebook')">View</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Product 6 -->
+            <div class="product-card" onclick="openModal('lenovo-x1')">
+                <div class="product-img">
+                    <img src="https://images.unsplash.com/photo-1611078489935-0cb964de46d6?w=500&q=80" alt="Lenovo ThinkPad X1 Carbon">
+                    <div class="product-badge hot">Premium</div>
+                    <div class="product-actions">
+                        <button class="action-btn" onclick="event.stopPropagation(); window.open('https://wa.me/263771380481?text=I am interested in Lenovo ThinkPad X1 Carbon', '_blank')"><i class="fab fa-whatsapp"></i></button>
+                    </div>
+                </div>
+                <div class="product-info">
+                    <div class="product-category">Lenovo · ThinkPad</div>
+                    <div class="product-name">ThinkPad X1 Carbon</div>
+                    <div class="product-specs">Core i7 · 16GB RAM · 512GB SSD · Ultrabook</div>
+                    <div class="product-footer">
+                        <div class="product-price">US$220 <span>USD</span></div>
+                        <a href="#" class="product-buy" onclick="event.stopPropagation(); openModal('lenovo-x1')">View</a>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- FEATURED DEAL -->
+<section class="deal section-wrap">
+    <div class="deal-container">
+        <div class="deal-img">
+            <img src="https://images.unsplash.com/photo-1484788984921-03950022c9ef?w=700&q=80" alt="Dell Latitude e7450 featured">
+            <div class="deal-img-overlay"></div>
+            <div class="deal-badge-img">⚡ BEST SELLER</div>
+        </div>
+        <div class="deal-content">
+            <h3>// Featured Machine</h3>
+            <h2>Dell Latitude e7450 Ultra Slim Core i7</h2>
+            <div class="deal-specs">
+                <div class="spec-item">
+                    <div class="spec-label">Processor</div>
+                    <div class="spec-value">Core i7 5th Gen</div>
+                </div>
+                <div class="spec-item">
+                    <div class="spec-label">RAM</div>
+                    <div class="spec-value">8GB DDR3</div>
+                </div>
+                <div class="spec-item">
+                    <div class="spec-label">Storage</div>
+                    <div class="spec-value">256GB SSD</div>
+                </div>
+                <div class="spec-item">
+                    <div class="spec-label">Display</div>
+                    <div class="spec-value">14" Full HD</div>
+                </div>
+                <div class="spec-item">
+                    <div class="spec-label">OS</div>
+                    <div class="spec-value">Windows 10 Pro</div>
+                </div>
+                <div class="spec-item">
+                    <div class="spec-label">Condition</div>
+                    <div class="spec-value">Grade A Ex-UK</div>
+                </div>
+            </div>
+            <div class="deal-price-row">
+                <div class="deal-price">US$180</div>
+            </div>
+            <div style="display:flex; gap: 1rem; flex-wrap:wrap;">
+                <a href="https://wa.me/263771380481?text=I want to buy the Dell Latitude e7450 Core i7 for US$180" target="_blank" class="btn-neon">
+                    <i class="fab fa-whatsapp"></i> Order on WhatsApp
+                </a>
+                <a href="#contact" class="btn-outline">
+                    <i class="fas fa-envelope"></i> Enquire
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about section-wrap" id="about">
+    <div class="about-container">
+        <div class="about-img">
+            <img src="https://images.unsplash.com/photo-1560472355-536de3962603?w=700&q=80" alt="Atomic Gadgets Store" class="about-img-main">
+            <div class="about-corner">
+                <h3>100%</h3>
+                <p>Devices Tested</p>
+            </div>
+        </div>
+        <div class="about-content">
+            <span class="section-eyebrow">// About Atomic Gadgets</span>
+            <h2 style="font-family:'Orbitron',monospace; font-size:1.8rem; color:var(--white); margin-bottom:1rem; line-height:1.3;">Zimbabwe's Trusted <span style="color:var(--neon)">Tech Supplier</span></h2>
+            <p>Atomic Gadgets is your go-to destination for premium, affordable electronics in Zimbabwe. We specialise in certified ex-UK laptops sourced directly from the UK — every machine is tested, cleaned, and verified before it reaches your hands.</p>
+            <p>Whether you're a student, professional, or business, we have the right device at the right price. WhatsApp us anytime — we're always online to help.</p>
+            <div class="about-features">
+                <div class="about-feat">
+                    <div class="feat-icon"><i class="fas fa-check-circle"></i></div>
+                    <div class="feat-text">
+                        <h4>Grade A Quality</h4>
+                        <p>Every device passes a 20-point inspection before listing</p>
+                    </div>
+                </div>
+                <div class="about-feat">
+                    <div class="feat-icon"><i class="fas fa-bolt"></i></div>
+                    <div class="feat-text">
+                        <h4>Fast Response</h4>
+                        <p>Message us on WhatsApp and we'll reply within minutes</p>
+                    </div>
+                </div>
+                <div class="about-feat">
+                    <div class="feat-icon"><i class="fas fa-wallet"></i></div>
+                    <div class="feat-text">
+                        <h4>Best Prices in Harare</h4>
+                        <p>We beat competitors — no hidden fees, transparent pricing</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CTA STRIP -->
+<section class="cta-strip">
+    <div class="cta-inner">
+        <h2>Looking for a Specific Model?</h2>
+        <p>We update our stock regularly. If you don't see what you need, message us — we'll source it for you.</p>
+        <div class="cta-btns">
+            <a href="https://wa.me/263771380481?text=Hi, I'm looking for a specific laptop model" target="_blank" class="btn-neon">
+                <i class="fab fa-whatsapp"></i> Message Us Now
+            </a>
+            <a href="#products" class="btn-outline">
+                <i class="fas fa-list"></i> View All Stock
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- FAQ -->
+<section class="faq section-wrap" id="faq">
+    <div class="section-header">
+        <span class="section-eyebrow">// Support</span>
+        <h2 class="section-title">Frequently Asked <span>Questions</span></h2>
+    </div>
+    <div class="faq-container">
+        <div class="faq-item">
+            <button class="faq-btn" onclick="toggleFAQ(this)">
+                <span>Are the laptops new or second-hand?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="faq-answer">
+                <p>All our laptops are ex-UK — previously used in UK corporate and business environments, then professionally refurbished. They are Grade A condition, fully tested, and sold at a fraction of new retail price.</p>
+            </div>
+        </div>
+        <div class="faq-item">
+            <button class="faq-btn" onclick="toggleFAQ(this)">
+                <span>What warranty do I get?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="faq-answer">
+                <p>We offer a 30-day warranty on all laptops. If any hardware issue arises within 30 days of purchase, we will repair or replace the device at no cost to you. Contact us immediately via WhatsApp.</p>
+            </div>
+        </div>
+        <div class="faq-item">
+            <button class="faq-btn" onclick="toggleFAQ(this)">
+                <span>Do you deliver outside Harare?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="faq-answer">
+                <p>Yes! We deliver nationwide via courier. We use reliable courier services to ship to Bulawayo, Mutare, Gweru, and all other major cities. Delivery costs vary by location — ask us on WhatsApp for a quote.</p>
+            </div>
+        </div>
+        <div class="faq-item">
+            <button class="faq-btn" onclick="toggleFAQ(this)">
+                <span>How do I pay?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="faq-answer">
+                <p>We accept EcoCash, ZiG, USD cash, and bank transfers. You can also pay on delivery for Harare orders. Contact us on WhatsApp to arrange your preferred payment method.</p>
+            </div>
+        </div>
+        <div class="faq-item">
+            <button class="faq-btn" onclick="toggleFAQ(this)">
+                <span>Can I test the laptop before buying?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="faq-answer">
+                <p>Absolutely! You're welcome to visit us in Harare and test any device before purchasing. We're open Monday–Friday and Sunday. Message us first so we can have your shortlist ready.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact section-wrap" id="contact">
+    <div class="section-header">
+        <span class="section-eyebrow">// Get In Touch</span>
+        <h2 class="section-title">Contact <span>Atomic Gadgets</span></h2>
+        <p class="section-desc">Ready to upgrade? Fill out the form or message us directly on WhatsApp.</p>
+    </div>
+    <div class="contact-container">
+        <div class="contact-grid">
+            <div class="contact-cards">
+                <div class="contact-card">
+                    <div class="cc-icon"><i class="fab fa-whatsapp"></i></div>
+                    <div class="cc-text">
+                        <h4>WhatsApp</h4>
+                        <p><a href="https://wa.me/263771380481">+263 77 138 0481</a></p>
+                    </div>
+                </div>
+                <div class="contact-card">
+                    <div class="cc-icon"><i class="fas fa-map-marker-alt"></i></div>
+                    <div class="cc-text">
+                        <h4>Location</h4>
+                        <p>Harare, Zimbabwe</p>
+                    </div>
+                </div>
+                <div class="contact-card">
+                    <div class="cc-icon"><i class="fas fa-clock"></i></div>
+                    <div class="cc-text">
+                        <h4>Hours</h4>
+                        <p>Mon–Fri: 8AM – 6PM<br>Sunday: 9AM – 2PM</p>
+                    </div>
+                </div>
+                <div class="contact-card">
+                    <div class="cc-icon"><i class="fas fa-store"></i></div>
+                    <div class="cc-text">
+                        <h4>Business Type</h4>
+                        <p>Electronics Store · Always Online</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-card">
+                <h3 class="form-title">Quick Enquiry</h3>
+                <p class="form-sub">Send us your details and we'll get back to you ASAP.</p>
+                <form id="contactForm">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Your Name</label>
+                            <input type="text" id="cName" placeholder="Full name" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Phone / WhatsApp</label>
+                            <input type="tel" id="cPhone" placeholder="+263 77 ..." required>
+                        </div>
+                    </div>
+                    <div class="form-group full">
+                        <label>Interested In</label>
+                        <select id="cProduct">
+                            <option value="">Select a product or service</option>
+                            <option>Dell Latitude e7440 Core i5 — US$150</option>
+                            <option>Lenovo ThinkPad T450s — US$150</option>
+                            <option>Dell Latitude e7450 Core i7 — US$180</option>
+                            <option>Dell Latitude e5450 — US$150</option>
+                            <option>HP EliteBook 840 — US$160</option>
+                            <option>Lenovo ThinkPad X1 Carbon — US$220</option>
+                            <option>Tech Repair / Service</option>
+                            <option>Other / Custom Request</option>
+                        </select>
+                    </div>
+                    <div class="form-group full">
+                        <label>Message</label>
+                        <textarea id="cMessage" placeholder="What are you looking for? Any specific requirements?"></textarea>
+                    </div>
+                    <button type="submit" class="submit-btn">
+                        <i class="fab fa-whatsapp"></i> Send via WhatsApp
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+    <div class="footer-inner">
+        <div class="footer-brand">
+            <h3><span>ATOMIC</span> GADGETS</h3>
+            <p>Zimbabwe's trusted source for premium ex-UK electronics. Quality devices, unbeatable prices, fast delivery.</p>
+            <div class="social-links">
+                <a href="https://wa.me/263771380481" target="_blank"><i class="fab fa-whatsapp"></i></a>
+                <a href="#"><i class="fab fa-facebook-f"></i></a>
+                <a href="#"><i class="fab fa-instagram"></i></a>
+                <a href="#"><i class="fab fa-twitter"></i></a>
+            </div>
+        </div>
+        <div class="footer-col">
+            <h4>Products</h4>
+            <ul>
+                <li><a href="#products">Dell Laptops</a></li>
+                <li><a href="#products">Lenovo ThinkPad</a></li>
+                <li><a href="#products">HP EliteBook</a></li>
+                <li><a href="#products">All Devices</a></li>
+            </ul>
+        </div>
+        <div class="footer-col">
+            <h4>Services</h4>
+            <ul>
+                <li><a href="#services">Laptop Sales</a></li>
+                <li><a href="#services">Tech Repairs</a></li>
+                <li><a href="#services">Delivery</a></li>
+                <li><a href="#services">Sourcing</a></li>
+            </ul>
+        </div>
+        <div class="footer-col">
+            <h4>Info</h4>
+            <ul>
+                <li><a href="#about">About Us</a></li>
+                <li><a href="#faq">FAQ</a></li>
+                <li><a href="#contact">Contact</a></li>
+                <li><a href="https://wa.me/263771380481">WhatsApp</a></li>
+            </ul>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        <span>© 2026 <span>Atomic Gadgets</span> Zimbabwe. All rights reserved.</span>
+        <span>Built for <span>premium tech</span> · Harare, ZW</span>
+    </div>
+</footer>
+
+<!-- PRODUCT MODALS -->
+<div id="modal-dell-e7440" class="modal-overlay">
+    <div class="modal-box">
+        <button class="modal-close-btn" onclick="closeModal('dell-e7440')"><i class="fas fa-times"></i></button>
+        <div class="modal-head">
+            <div class="modal-badge-tag">✦ Popular Pick</div>
+            <h2 class="modal-title">Dell Latitude e7440</h2>
+            <div class="modal-price-big">US$150</div>
+        </div>
+        <div class="modal-body">
+            <img src="https://images.unsplash.com/photo-1541807084-5c52b6b3adef?w=700&q=80" class="modal-img" alt="Dell Latitude e7440">
+            <div class="modal-specs-grid">
+                <div class="modal-spec"><div class="modal-spec-label">Processor</div><div class="modal-spec-val">Core i5 5th Gen</div></div>
+                <div class="modal-spec"><div class="modal-spec-label">RAM</div><div class="modal-spec-val">8GB DDR3</div></div>
+                <div class="modal-spec"><div class="modal-spec-label">Storage</div><div class="modal-spec-val">500GB HDD</div></div>
+                <div class="modal-spec"><div class="modal-spec-label">OS</div><div class="modal-spec-val">Windows 10</div></div>
+                <div class="modal-spec"><div class="modal-spec-label">Display</div><div class="modal-spec-val">14" HD</div></div>
+                <div class="modal-spec"><div class="modal-spec-label">Condition</div><div class="modal-spec-val">Grade A Ex-UK</div></div>
+            </div>
+            <div class="modal-actions">
+                <a href="https://wa.me/263771380481?text=I want to buy the Dell Latitude e7440 Core i5 for US$150" target="_blank" class="btn-neon"><i class="fab fa-whatsapp"></i> Buy via WhatsApp</a>
+                <a href="#contact" class="btn-outline" onclick="closeModal('dell-e7440')"><i class="fas fa-envelope"></i> Enquire</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div id="modal-lenovo-t450" class="modal-overlay">
+    <div class="modal-box">
+        <button class="modal-close-btn" onclick="closeModal('lenovo-t450')"><i class="fas fa-times"></i></button>
+        <div class="modal-head">
+            <div class="modal-badge-tag">✦ New In Stock</div>
+            <h2 class="modal-title">Lenovo ThinkPad T450s</h2>
+            <div class="modal-price-big">US$150</div>
+        </div>
+        <div class="modal-body">
+            <img src="https://images.unsplash.com/photo-1588872657578-7efd1f1555ed?w=700&q=80" class="modal-img" alt="Lenovo ThinkPad T450s">
+            <div class="modal-specs-grid">
+                <div class="modal-spec"><div class="modal-spec-label">Processor</div><div class="modal-spec-val">Core i5 5th Gen</div></div>
+                <div class="modal-spec"><div class="modal-spec-label">RAM</div><div class="modal-spec-val">4GB DDR3</div></div>
+                <div class="modal-spec"><div class="modal-spec-label">Storage</div><div class="modal-spec-val">500GB HDD</div></div>
+                <div class="modal-spec"><div class="modal-spec-label">OS</div><div class="modal-spec-val">Windows 10</div></div>
+                <div class="modal-spec"><div class="modal-spec-label">Display</div><div class="modal-spec-val">14" HD</div></div>
+                <div class="modal-spec"><div class="modal-spec-label">Condition</div><div class="modal-spec-val">Grade A Ex-UK</div></div>
+            </div>
+            <div class="modal-actions">
+                <a href="https://wa.me/263771380481?text=I want to buy the Lenovo ThinkPad T450s for US$150" target="_blank" class="btn-neon"><i class="fab fa-whatsapp"></i> Buy via WhatsApp</a>
+                <a href="#contact" class="btn-outline" onclick="closeModal('lenovo-t450')"><i class="fas fa-envelope"></i> Enquire</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div id="modal-dell-e7450" class="modal-overlay">
+    <div class="modal-box">
+        <button class="modal-close-btn" onclick="closeModal('dell-e7450')"><i class="fas fa-times"></i></button>
+        <div class="modal-head">
+            <div class="modal-badge-tag">⚡ Hot Deal</div>
+            <h2 class="modal-title">Dell Latitude e7450 Ultra Slim</h2>
+            <div class="modal-price-big">US$180</div>
+        </div>
+        <div class="modal-body">
+            <img src="https://images.unsplash.com/photo-1593642632559-0c6d3fc62b89?w=700&q=80" class="modal-img" alt="Dell Latitude e7450">
+            <div class="modal-specs-grid">
+                <div class="modal-spec"><div class="modal-spec-label">Processor</div><div class="modal-spec-val">Core i7 5th Gen</div></div>
+                <div class="modal-spec"><div class="modal-spec-label">RAM</div><div class="modal-spec-val">8GB DDR3</div></div>
+                <div class="modal-spec"><div class="modal-spec-label">Storage</div><div class="modal-spec-val">256GB SSD</div></div>
+                <div class="modal-spec"><div class="modal-spec-label">OS</div><div class="modal-spec-val">Windows 10 Pro</div></div>
+                <div class="modal-spec"><div class="modal-spec-label">Display</div><div class="modal-spec-val">14" Full HD</div></div>
+                <div class="modal-spec"><div class="modal-spec-label">Condition</div><div class="modal-spec-val">Grade A Ex-UK</div></div>
+            </div>
+            <div class="modal-actions">
+                <a href="https://wa.me/263771380481?text=I want to buy the Dell Latitude e7450 Core i7 for US$180" target="_blank" class="btn-neon"><i class="fab fa-whatsapp"></i> Buy via WhatsApp</a>
+                <a href="#contact" class="btn-outline" onclick="closeModal('dell-e7450')"><i class="fas fa-envelope"></i> Enquire</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div id="modal-dell-e5450" class="modal-overlay">
+    <div class="modal-box">
+        <button class="modal-close-btn" onclick="closeModal('dell-e5450')"><i class="fas fa-times"></i></button>
+        <div class="modal-head">
+            <div class="modal-badge-tag">✦ Available</div>
+            <h2 class="modal-title">Dell Latitude e5450</h2>
+            <div class="modal-price-big">US$150</div>
+        </div>
+        <div class="modal-body">
+            <img src="https://images.unsplash.com/photo-1527864550417-7fd91fc51a46?w=700&q=80" class="modal-img" alt="Dell Latitude e5450">
+            <div class="modal-specs-grid">
+                <div class="modal-spec"><div class="modal-spec-label">Processor</div><div class="modal-spec-val">Core i5 5th Gen</div></div>
+                <div class="modal-spec"><div class="modal-spec-label">RAM</div><div class="modal-spec-val">8GB DDR3</div></div>
+                <div class="modal-spec"><div class="modal-spec-label">Storage</div><div class="modal-spec-val">500GB HDD</div></div>
+                <div class="modal-spec"><div class="modal-spec-label">OS</div><div class="modal-spec-val">Windows 10</div></div>
+                <div class="modal-spec"><div class="modal-spec-label">Display</div><div class="modal-spec-val">14" HD</div></div>
+                <div class="modal-spec"><div class="modal-spec-label">Condition</div><div class="modal-spec-val">Grade A Ex-UK</div></div>
+            </div>
+            <div class="modal-actions">
+                <a href="https://wa.me/263771380481?text=I want to buy the Dell Latitude e5450 for US$150" target="_blank" class="btn-neon"><i class="fab fa-whatsapp"></i> Buy via WhatsApp</a>
+                <a href="#contact" class="btn-outline" onclick="closeModal('dell-e5450')"><i class="fas fa-envelope"></i> Enquire</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div id="modal-hp-elitebook" class="modal-overlay">
+    <div class="modal-box">
+        <button class="modal-close-btn" onclick="closeModal('hp-elitebook')"><i class="fas fa-times"></i></button>
+        <div class="modal-head">
+            <div class="modal-badge-tag">✦ New In Stock</div>
+            <h2 class="modal-title">HP EliteBook 840</h2>
+            <div class="modal-price-big">US$160</div>
+        </div>
+        <div class="modal-body">
+            <img src="https://images.unsplash.com/photo-1603302576837-37561b2e2302?w=700&q=80" class="modal-img" alt="HP EliteBook 840">
+            <div class="modal-specs-grid">
+                <div class="modal-spec"><div class="modal-spec-label">Processor</div><div class="modal-spec-val">Core i5 5th Gen</div></div>
+                <div class="modal-spec"><div class="modal-spec-label">RAM</div><div class="modal-spec-val">8GB DDR3</div></div>
+                <div class="modal-spec"><div class="modal-spec-label">Storage</div><div class="modal-spec-val">256GB SSD</div></div>
+                <div class="modal-spec"><div class="modal-spec-label">OS</div><div class="modal-spec-val">Windows 10 Pro</div></div>
+                <div class="modal-spec"><div class="modal-spec-label">Display</div><div class="modal-spec-val">14" Full HD</div></div>
+                <div class="modal-spec"><div class="modal-spec-label">Condition</div><div class="modal-spec-val">Grade A Ex-UK</div></div>
+            </div>
+            <div class="modal-actions">
+                <a href="https://wa.me/263771380481?text=I want to buy the HP EliteBook 840 for US$160" target="_blank" class="btn-neon"><i class="fab fa-whatsapp"></i> Buy via WhatsApp</a>
+                <a href="#contact" class="btn-outline" onclick="closeModal('hp-elitebook')"><i class="fas fa-envelope"></i> Enquire</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div id="modal-lenovo-x1" class="modal-overlay">
+    <div class="modal-box">
+        <button class="modal-close-btn" onclick="closeModal('lenovo-x1')"><i class="fas fa-times"></i></button>
+        <div class="modal-head">
+            <div class="modal-badge-tag">★ Premium Pick</div>
+            <h2 class="modal-title">ThinkPad X1 Carbon</h2>
+            <div class="modal-price-big">US$220</div>
+        </div>
+        <div class="modal-body">
+            <img src="https://images.unsplash.com/photo-1611078489935-0cb964de46d6?w=700&q=80" class="modal-img" alt="ThinkPad X1 Carbon">
+            <div class="modal-specs-grid">
+                <div class="modal-spec"><div class="modal-spec-label">Processor</div><div class="modal-spec-val">Core i7</div></div>
+                <div class="modal-spec"><div class="modal-spec-label">RAM</div><div class="modal-spec-val">16GB LPDDR3</div></div>
+                <div class="modal-spec"><div class="modal-spec-label">Storage</div><div class="modal-spec-val">512GB SSD</div></div>
+                <div class="modal-spec"><div class="modal-spec-label">OS</div><div class="modal-spec-val">Windows 10 Pro</div></div>
+                <div class="modal-spec"><div class="modal-spec-label">Display</div><div class="modal-spec-val">14" QHD IPS</div></div>
+                <div class="modal-spec"><div class="modal-spec-label">Condition</div><div class="modal-spec-val">Grade A Ex-UK</div></div>
+            </div>
+            <div class="modal-actions">
+                <a href="https://wa.me/263771380481?text=I want to buy the Lenovo ThinkPad X1 Carbon for US$220" target="_blank" class="btn-neon"><i class="fab fa-whatsapp"></i> Buy via WhatsApp</a>
+                <a href="#contact" class="btn-outline" onclick="closeModal('lenovo-x1')"><i class="fas fa-envelope"></i> Enquire</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    // Mobile nav
+    const mobileToggle = document.getElementById('mobileToggle');
+    const mobileNav = document.getElementById('mobileNav');
+    mobileToggle.addEventListener('click', () => {
+        mobileNav.classList.toggle('active');
+        const icon = mobileToggle.querySelector('i');
+        icon.classList.toggle('fa-bars');
+        icon.classList.toggle('fa-times');
+    });
+    mobileNav.querySelectorAll('a').forEach(a => {
+        a.addEventListener('click', () => {
+            mobileNav.classList.remove('active');
+            const icon = mobileToggle.querySelector('i');
+            icon.classList.add('fa-bars');
+            icon.classList.remove('fa-times');
+        });
+    });
+
+    // Modals
+    function openModal(id) {
+        document.getElementById('modal-' + id).classList.add('active');
+        document.body.style.overflow = 'hidden';
+    }
+    function closeModal(id) {
+        document.getElementById('modal-' + id).classList.remove('active');
+        document.body.style.overflow = 'auto';
+    }
+    document.querySelectorAll('.modal-overlay').forEach(m => {
+        m.addEventListener('click', e => {
+            if (e.target === m) { m.classList.remove('active'); document.body.style.overflow = 'auto'; }
+        });
+    });
+    document.addEventListener('keydown', e => {
+        if (e.key === 'Escape') {
+            document.querySelectorAll('.modal-overlay.active').forEach(m => { m.classList.remove('active'); document.body.style.overflow = 'auto'; });
+        }
+    });
+
+    // FAQ
+    function toggleFAQ(btn) {
+        const answer = btn.nextElementSibling;
+        const icon = btn.querySelector('i');
+        const isOpen = answer.classList.contains('active');
+        document.querySelectorAll('.faq-answer.active').forEach(a => { a.classList.remove('active'); a.previousElementSibling.querySelector('i').style.transform = 'rotate(0deg)'; });
+        if (!isOpen) { answer.classList.add('active'); icon.style.transform = 'rotate(180deg)'; }
+    }
+
+    // Filter tabs
+    document.querySelectorAll('.filter-tab').forEach(tab => {
+        tab.addEventListener('click', () => {
+            document.querySelectorAll('.filter-tab').forEach(t => t.classList.remove('active'));
+            tab.classList.add('active');
+        });
+    });
+
+    // Contact form → WhatsApp
+    document.getElementById('contactForm').addEventListener('submit', e => {
+        e.preventDefault();
+        const name = document.getElementById('cName').value;
+        const phone = document.getElementById('cPhone').value;
+        const product = document.getElementById('cProduct').value;
+        const msg = document.getElementById('cMessage').value;
+        const text = `*ATOMIC GADGETS ENQUIRY*%0A%0A*Name:* ${encodeURIComponent(name)}%0A*Phone:* ${encodeURIComponent(phone)}%0A*Interest:* ${encodeURIComponent(product)}%0A*Message:* ${encodeURIComponent(msg || 'No message')}`;
+        window.open(`https://wa.me/263771380481?text=${text}`, '_blank');
+        e.target.reset();
+    });
+
+    // Smooth scroll
+    document.querySelectorAll('a[href^="#"]').forEach(a => {
+        a.addEventListener('click', e => {
+            const href = a.getAttribute('href');
+            if (href.length > 1) {
+                e.preventDefault();
+                const target = document.querySelector(href);
+                if (target) window.scrollTo({ top: target.offsetTop - 75, behavior: 'smooth' });
+            }
+        });
+    });
+</script>
+
+</body>
+</html>
